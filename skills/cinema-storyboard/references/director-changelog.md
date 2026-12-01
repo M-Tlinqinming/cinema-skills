@@ -21,3 +21,18 @@ Append distilled, checkable lessons here after every real film review and push t
 ### Rule 4: Dual-Reference Anchor Chain Locks Multi-Angle Consistency
 - **What worked brilliantly (Lesson 07)**: Generating `kf_01_establish.png` from `ref_01.png` first, then feeding **BOTH** `kf_01.png` (visual bible) + `ref_02/03.png` (exact 3D Blender camera angle) produced 4 radically different camera angles with 100% identical weathered spacecraft geometry, V-tails, nozzles, and volumetric Gargantua black hole — transforming raw 3D blockouts into IMAX 70mm movie stills in under 3 minutes.
 - **Caveat noted on wide finale shots**: When anchoring a distant tiny-subject finale (`ref_03_end.png`) to a close-up hero ship (`kf_01.png`), image models bias the ship slightly larger (`~28%` vs `12%` width). Keep the 3D end-frame silhouette explicit and review 2 variants if exact micro-scale is critical.
+
+---
+
+## 2026-12-01 (v1.1) — Lesson 07 First Google Flow (Veo 3.1) Real-World Test Post-Mortem
+
+### Rule 5: Pretty Video Without Story, Human Stakes & Timecoded Beats = Screensaver Wallpaper
+- **User real-world test verdict on v1.0 Veo 3.1 prompts**: *"生成的视频效果可以，但是完全没有完美的分镜和时间线，也没有故事可言。"*
+- **Exact root causes**:
+  1. **All exterior beauty shots, zero human stakes**: 3 exterior spaceship-near-black-hole clips with no crisis, no interior cockpit decision, no anchor object, and no causal action-reaction cuts read as a tech demo, not a film.
+  2. **Violated Veo 3.1 I2V Motion-Only Law**: Wasted ~80% of prompt tokens re-describing static first-frame visuals and lazy adjectives (`majestic`, `monumental`, `cinematic`), leaving zero second-by-second physical events — causing Veo to merely shimmer the image for 8 seconds.
+  3. **Wasted Veo 3.1's native dialogue/radio & SFX timing**: Omitted `Says:` (cockpit/radio voice) and time-pinned `SFX:` (`at 3.5s`, `at 7.2s`).
+- **Adopted hard rules (baked into `SKILL.md` v1.1)**:
+  1. Always define **Five Anchors** (Emotion, Visual Motif, Anchor Object, The Crack, Final Image) + include at least one intimate human/interior/reaction shot carrying the turning-point decision.
+  2. Every clip MUST specify **2–3 explicit timecoded internal beats** (`0–3s → 3–6s → 6–8s`) with concrete physical consequences, plus a **causal cut trigger** bridging Clip N into Clip N+1.
+  3. Every I2V prompt MUST follow the **Motion-Only Law** (start with `Maintain the exact ... from the first frame`, zero static re-description, zero banned adjectives) and provide a **Veo 3.1 Structured JSON Timeline** alternative.

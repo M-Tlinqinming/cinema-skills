@@ -13,12 +13,19 @@ Structure every keyframe prompt in **4 clean blocks**:
 ## 2. Google Flow — Veo 3.1 (Frames to Video / Image to Video)
 
 - **Settings**: `Veo 3.1 - Quality` (or `Fast` for quick motion tests), `16:9`, `Audio On`.
+- **CRITICAL I2V Motion-Only Law (Prevents Static Shimmering Wallpaper!)**:
+  - **DO NOT re-describe static elements already visible in the First Frame** (color, armor shape, background stars, film grain).
+  - **Ban lazy non-rendering adjectives**: `cinematic`, `majestic`, `monumental`, `epic`, `stunning`, `masterpiece`, `high quality`.
+  - Lead with `Maintain the exact <subject> and <environment> from the first frame.` + `[Lens + one motivated camera move]`.
+  - **Structure EVERY 8-second clip into explicit timecoded beats (`0–3s` → `3–6s` → `6–8s`)** with concrete physical cause-and-effect (`flare hits wing → two red-hot tiles shear off with sparks → nose dips 5° → rear vents flicker dead`) ending on a clear **final frame destination**.
+  - **Use Veo 3.1's unique Audio / Dialogue / SFX labels explicitly**:
+    - `Audio:` ambient space/room tension + music swell or deliberate vacuum silence (`total vacuum silence from 4.0 to 7.8 seconds`)
+    - `Says:` native synced voice or crackling radio line (`Over crackling cockpit radio, a pilot shouts, "..."`, max 8 seconds of speech!)
+    - `SFX:` time-pinned physical hits (`(heavy metallic throttle clack at 7.2 seconds)`)
+- **Veo 3.1 Structured JSON Timeline Fallback**: When prose prompts still drift on timing or bleed mood colors onto objects, provide a structured JSON prompt (`version: "veo-3.1"`, `continuity`, `scenes: [{start, end, camera, action, audio/sfx/says}, ...]`).
 - **Start Frame only** vs **Start + End Frames**:
-  - Use **Start Frame only** for organic continuous motion (drifting past a churning black hole, atmospheric tracking shots) so fluid/smoke physics stay natural.
-  - Use **Start + End Frames** for dramatic trajectory transitions (e.g., tight plasma ignition burst pulling back into a wide cosmic escape vista).
-- **Prompt Formula**:
-  - `[Cinematography & Lens]` + `[Exact Camera Movement]` + `[Subject Action & Secondary Physics (vapor/sparks/debris/cloth)]` + `[Environment Motion & Light Shift]` + `[Film Finish, no sudden cuts]`.
-  - **`Audio:` block (critical for Veo 3.1!)**: Explicitly direct sub-bass ambience, physical foley synced to motion, intentional silence beats, and orchestral/organ musical mood. Never leave audio unspecified.
+  - Use **Start Frame only** when fluid physics or crisis progression needs organic latitude.
+  - Use **Start + End Frames** for dramatic trajectory payoffs (e.g., tight plasma ignition burst pulling back into a wide escape panorama).
 
 ### Audio Direction Vocabulary That Works Well in Veo 3.1
 - **Tension / Scale**: `Deep colossal sub-bass gravitational hum`, `distant low brass and pipe organ drone swelling slowly`, `subtle pressurized metallic hull creaks`.

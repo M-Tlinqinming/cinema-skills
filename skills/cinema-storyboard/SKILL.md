@@ -1,65 +1,65 @@
 ---
 name: cinema-storyboard
 description: >-
-  Direct and build cinema-grade AIGC storyboards, consistent keyframes, 5-minute Blender 3D previs camera layouts,
-  and Google Flow (Veo 3.1) / Seedance / Kling prompt packs. Activate when the user asks to design a film storyboard,
-  plan shots/camera moves, turn a concept or 3D layout into photorealistic movie keyframes, maintain multi-angle
-  visual consistency, assemble generated video clips into a 24fps cinema cut, or log a post-mortem lesson to evolve
-  this directing workflow.
+  Direct and build story-driven cinema AIGC storyboards, second-by-second timelines, consistent keyframes, 5-minute
+  Blender 3D previs camera layouts, and Google Flow (Veo 3.1) / Seedance / Kling prompt packs. Activate when the user
+  asks to design a film storyboard, plan shots/camera moves, turn a concept or 3D layout into photorealistic movie
+  keyframes, maintain multi-angle visual consistency, write timecoded Veo/Seedance video prompts, assemble generated
+  clips into a 24fps cinema cut, or log a post-mortem lesson to evolve this directing workflow.
 ---
 
-# Cinema Storyboard & 3D-Guided AIGC Director
+# Cinema Storyboard & 3D-Guided AIGC Director (v1.1)
 
-Turn a film concept into approved, visually consistent cinema keyframes, video-model execution prompts, and a 24fps master cut.
+Turn a film concept into a story-driven, second-by-second storyboard, visually consistent keyframes, motion-only video prompts, and a 24fps master cut.
 
-> Read [`references/director-changelog.md`](./references/director-changelog.md) at project kickoff so past production rules govern every shot.
+> Read [`references/director-changelog.md`](./references/director-changelog.md) at kickoff so past production rules govern every shot. If the companion `video` skill (`smixs/visual-skills`) is installed, also follow its dramaturgy & model syntax rules.
 
-## Phase 1: Brief, Pacing & Mode Routing
+## Phase 1: Story Spine, Five Anchors & Timecoded Shotlist (NO Wallpaper!)
 
-1. Lock three inputs with the user (keep it brief): **theme/emotion**, **target duration** (default `20–30 s`), and **target video backend** (default `Google Flow Veo 3.1`, `16:9` native with `2.39:1` scope-safe framing).
-2. Break the story into a **breathing shotlist** — consult [`references/cinema-grammar.md`](./references/cinema-grammar.md):
-   - `15–30 s` short film → **`3–5` long breathing shots** (`5–9 s` each). Avoid rapid 2-second PPT-style cutting.
-   - Define for each shot: framing scale, lens focal length, camera motion, lighting motivation, and sound arc.
-3. Choose the **Composition Mode** per project (or per shot):
-   - **Pure-AI Mode (default for simple/expressive compositions)**: skip 3D entirely; generate visual anchor & storyboard compositions directly with the image model.
-   - **3D Previs Layout Mode (use for strict multi-angle consistency, complex 3D camera moves, or multi-subject occlusion)**: consult [`references/blender-3d-layout.md`](./references/blender-3d-layout.md). Spend at most **5–10 minutes** blocking rough proxy primitives + camera keyframes in Blender to export framing stills (`refs_3d/`) or a layout video (`layout_video.mp4`) for video-guided models. Never spend hours hand-modeling hero details or Cycles shaders when AI is the final renderer.
+> **Anti-Wallpaper Law**: A pretty shot without human desire, obstacle, a Crack beat, and causal action-reaction across cuts is screensaver wallpaper, not cinema.
 
-**Completion criterion**: Written shotlist saved to `shotlist.md` and `refs_3d/` populated (if 3D Previs Mode is selected).
+1. Lock three inputs briefly: **theme/emotion**, **target duration** (default `24–32 s`), and **video model** (default `Google Flow Veo 3.1`, `16:9` native with `2.39:1` scope-safe framing).
+2. Commit to **Five Anchors** in `shotlist.md` before designing any frame (see [`references/cinema-grammar.md`](./references/cinema-grammar.md)):
+   - **Main Emotion**, **Visual Motif** (recurs in every clip), **Anchor Object**, **The Crack** (crisis/turning point), and **Final Image**.
+   - **Mix Exterior Scale with Human/Interior Stakes**: never write 3–4 detached exterior vehicle beauty shots in a row — include at least one intimate human/cockpit/hand/reaction clip carrying the decision!
+3. Build a **Master Timeline Table (`0:00 → END`)** across `3–5` long breathing shots (`6–8 s` each), where **every clip is broken into 2–3 internal timecoded beats** (`0–3s / 3–6s / 6–8s`), **every clip passes the Three-Detail Audit** (1 environmental pressure + 1 physical micro-action + 1 sound/visual motif), and **the final 0.5s of Clip N physically triggers the opening of Clip N+1** (action-reaction or J-cut).
+4. Choose **Composition Mode** per shot:
+   - **Pure-AI Mode**: direct concept/interior/character keyframes without 3D overhead.
+   - **5-Minute Blender 3D Previs Mode** (for strict multi-angle exterior consistency, complex 3D camera trajectories, or multi-subject occlusion): consult [`references/blender-3d-layout.md`](./references/blender-3d-layout.md). Export fast proxy framing stills (`refs_3d/`) or a layout video (`layout_video.mp4`). Never spend hours hand-modeling hero detail or Cycles shaders.
 
-## Phase 2: Hero Styleframe Hard Gate (1 Image Before Everything Else)
+**Completion criterion**: `shotlist.md` contains the Five Anchors, Master Timeline Table with second-by-second beats, causal cut triggers, and passes the Three-Detail Audit on every shot.
 
-1. Generate **Shot 1 Hero Styleframe** (`keyframes/kf_01_*.png`) using the image generator:
-   - If 3D Previs Mode: pass `refs_3d/ref_01_*.png` as the strict composition/camera guide, instructing the image model to fully replace rough proxy geometry with photorealistic industrial/live-action detail, volumetric atmosphere, and film optics.
-   - If Pure-AI Mode: generate a clean `16:9` hero concept still locking protagonist/vehicle design, color palette, lens character, and lighting motivation.
-2. Inspect the generated image visually before proceeding. Verify zero plastic CGI look, zero text/watermarks, and genuine film-still quality.
-3. **Human Gate**: Present Shot 1 to the user. Iterate on Shot 1 alone until the user approves the look — **never generate remaining keyframes or spend video credits before Shot 1 passes**.
+## Phase 2: Hero Styleframe Hard Gate (1 Image First)
+
+1. Generate **Clip 1 Hero Styleframe** (`keyframes/kf_01_*.png`) using the image generator (`refs_3d/ref_01_*.png` as strict framing lock if 3D mode).
+2. Visually inspect for zero plastic CG look, zero text/watermarks, and genuine film-still materiality.
+3. **Human Gate**: Present Clip 1 to the user. Iterate until approved — **never generate remaining keyframes or spend video credits before Clip 1 passes**.
 
 **Completion criterion**: User approves `keyframes/kf_01_*.png` as the visual bible anchor.
 
 ## Phase 3: Anchor-Locked Multi-Shot Keyframes
 
-1. Generate every remaining keyframe (start frames, plus end frames where start+end interpolation is needed) using **dual-reference anchoring**:
-   - **Anchor A (Visual Continuity)**: approved `keyframes/kf_01_*.png` (locks subject geometry, materials, weathering, atmosphere, and lens look).
-   - **Anchor B (Camera & Blocking)**: that shot's `refs_3d/ref_XX.png` (or approved rough composition sketch).
-2. Visually inspect every generated frame for subject drift (extra wings/engines, mirrored details, broken lighting direction). Regenerate any drifted frame individually.
-3. Run [`scripts/make_storyboard_sheet.py`](./scripts/make_storyboard_sheet.py) to build `keyframes/storyboard.jpg` (and `keyframes/compare_3d_vs_aigc.jpg` when `refs_3d/` exists) and present to the user.
+1. Generate remaining keyframes (including interior human/decision frames and end frames where start+end interpolation is planned) using **dual-reference anchoring**:
+   - **Anchor A (Visual Continuity)**: approved `keyframes/kf_01_*.png` (locks lighting palette, optical look, weathering, and vehicle/world identity).
+   - **Anchor B (Camera & Blocking)**: that shot's `refs_3d/ref_XX.png` (or explicit framing brief for interior/character clips).
+2. Visually inspect every generated frame for drift; regenerate any drifted frame individually.
+3. Run [`scripts/make_storyboard_sheet.py`](./scripts/make_storyboard_sheet.py) to compile `keyframes/storyboard.jpg` (and `compare_3d_vs_aigc.jpg` if `refs_3d/` exists) for user approval.
 
-**Completion criterion**: All keyframes approved, visually consistent with Shot 1, and compiled into `keyframes/storyboard.jpg`.
+**Completion criterion**: All keyframes visually verified, consistent with Clip 1, and compiled into `keyframes/storyboard.jpg`.
 
-## Phase 4: Video Execution Pack & 24fps Cinema Assembly
+## Phase 4: Motion-Only Timecoded Video Pack & 24fps Cinema Assembly
 
-1. Write `prompts_video.md` using [`references/model-prompts.md`](./references/model-prompts.md) (and companion `smixs/visual-skills` when installed):
-   - Provide copy-paste English prompts per shot with explicit camera trajectory, subject physics, atmospheric motion, and **native cinema audio direction** (for Veo 3.1 / Seedance audio-enabled routes).
-   - Map exact start/end keyframe files (or 3D layout video for video-guided models) and expected save paths (`clips/shot_01.mp4 .. shot_NN.mp4`).
-2. Once clips land in `clips/` (and optional unified music bed in `audio/score.wav` or `.mp3`), run [`scripts/assemble_film.py`](./scripts/assemble_film.py) to produce:
-   - `final/master_16x9.mp4` (`1920x1080`, `24fps`, H.264 CRF 16, EBU R128 `-15 LUFS`)
-   - `final/master_239scope.mp4` (`1920x804`, `2.39:1` theatrical scope)
+1. Write `prompts_video.md` using [`references/model-prompts.md`](./references/model-prompts.md):
+   - **I2V Motion-Only Law**: When using a First Frame in Veo 3.1 / Seedance / Kling, **never waste tokens re-describing static visuals already in the frame** and **ban empty filler words** (`cinematic`, `majestic`, `monumental`, `stunning`, `masterpiece`).
+   - Describe **ONLY**: `Maintain the exact ... from the first frame`, lens & motivated camera move, explicit `0–3s / 3–6s / 6–8s` physical cause-and-effect events, light changes, mandatory final-frame destination, and explicit `Audio:` / `SFX:` / `Says:` (dialogue/radio!) cues.
+   - For Veo 3.1, provide **both** a crisp 60–110 word Motion-Only Prose prompt **and** a structured timecoded JSON fallback.
+2. Once clips land in `clips/shot_01.mp4 .. shot_NN.mp4` (plus optional unified score in `audio/score.wav`/`.mp3`), run [`scripts/assemble_film.py`](./scripts/assemble_film.py) to output `final/master_16x9.mp4` and `final/master_239scope.mp4` (`24fps`, H.264 CRF 16, `-15 LUFS`).
 
-**Completion criterion**: Final master plays cleanly with verified `ffprobe` streams, balanced audio, and zero abrupt cut artifacts.
+**Completion criterion**: Master cut plays cleanly with verified `ffprobe` streams, causal story flow, and balanced audio.
 
 ## Phase 5: Post-Mortem Evolution Loop
 
-Whenever the user critiques a finished film or discovers a better prompting/3D technique:
-1. Distill the root cause into one concrete, checkable rule.
-2. Append it under a dated heading in [`references/director-changelog.md`](./references/director-changelog.md).
-3. Offer to commit and push the update to `M-Tlinqinming/cinema-skills` so future projects never repeat the mistake.
+Whenever the user critiques a generated clip or finished cut:
+1. Diagnose the root cause honestly (story/timeline vs prompt syntax vs visual anchor vs 3D layout).
+2. Append a concrete, checkable rule to [`references/director-changelog.md`](./references/director-changelog.md).
+3. Commit and push to `M-Tlinqinming/cinema-skills` and run `npx skills add M-Tlinqinming/cinema-skills -g -y` so every machine inherits the upgrade.
